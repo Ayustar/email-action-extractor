@@ -48,3 +48,17 @@ You need Python 3.9 or newer and a free Google AI Studio API key.
    ```
 
    On Mac or Linux, use `cp` instead of `copy`. To try your own email, paste its text into `email.txt`. Remove private details first, because the text is sent to Google's servers.
+
+   ## How I tested it
+
+Expected answers were written before each run. On my first five emails the score went from 60% to 80% to 100% as I fixed the schema. Because I had tuned the schema on those emails, I then ran five fresh ones: 10 of 10 runs matched on action items. Average cost was about $0.0003 per email at paid rates.
+
+## What broke
+
+**1. The output was valid but wrong.** A summary said "Kemi confirmed the meeting works" when no meeting was mentioned. Pydantic accepted it, because it checks the shape of the data, not whether it is true. Another run mixed up "you" and "the sender". Fix for the second: a system instruction saying who "you" and "the sender" are. The first still appears in some runs, so it is a known limit.
+
+**2. An empty field came back as the text "None".** For an email that asked for nothing, `sender_ask` was typed as a string, so the model wrote the word "None". Typing it `str | None` let it return a real null.
+
+**3. My own example got copied.** I tightened one field's description and included an example. The model repeated it word for word and dropped two of the three eligibility requirements. Fix: say "list ALL requirements" and remove the example.
+
+**4. A dropped connection crashed the script.** My error handling only caught errors Google sent back, and a lost connection never got that far. Fix: also catch connection failures, retry temporary errors (5xx, timeouts) with growing waits, and never retry 4xx errors, which are my own mistakes.
