@@ -49,7 +49,7 @@ You need Python 3.9 or newer and a free Google AI Studio API key.
 
    On Mac or Linux, use `cp` instead of `copy`. To try your own email, paste its text into `email.txt`. Remove private details first, because the text is sent to Google's servers.
 
-   ## How I tested it
+## How I tested it
 
 Expected answers were written before each run. On my first five emails the score went from 60% to 80% to 100% as I fixed the schema. Because I had tuned the schema on those emails, I then ran five fresh ones: 10 of 10 runs matched on action items. Average cost was about $0.0003 per email at paid rates.
 
