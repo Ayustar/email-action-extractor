@@ -2,6 +2,10 @@
 
 A command-line tool that takes the text of an email and returns a validated JSON summary (key points, what's being asked, deadline, and whether I need to act), for me.
 
+## What it looks like
+
+![Sample output: a Q3 budget email turned into a summary and one action item](images/demo.png.png)
+
 ## Why I built this
 
 I wanted to know what an email asks of me without reading the whole thing.
